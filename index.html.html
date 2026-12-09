@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a0033, #4b0082, #ff4d88);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 35px 20px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 40px rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    animation: appear 1.5s ease;
+    z-index: 2;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: clamp(30px, 8vw, 42px);
+    color: #ffdf6c;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px #ff69b4;
+}
+
+.cake {
+    font-size: 85px;
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.name {
+    color: #ffdbf0;
+    font-size: 27px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 20px 0;
+    color: #fff0f7;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff4d88, #ffae42);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #ff69b4;
+}
+
+#surprise {
+    display: none;
+    font-size: 19px;
+    color: #ffe58a;
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+footer {
+    margin-top: 25px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 30px 18px;
+    }
+
+    .cake {
+        font-size: 70px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+    <h1>🎉 Happy Birthday 🎉</h1>
+
+    <div class="cake">🎂</div>
+
+    <div class="name">Dear Birthday Star ❤️</div>
+
+    <div class="message">
+        May your special day be filled with happiness,
+        endless laughter, beautiful memories and lots of love.
+
+        <br><br>
+
+        May all your dreams come true.
+        Keep smiling and shining every day! ✨
+
+        <br><br>
+
+        Wishing you an amazing year ahead! 💖
+    </div>
+
+    <button onclick="showSurprise()">
+        🎁 Open Your Surprise
+    </button>
+
+    <div id="surprise">
+        🎊 SURPRISE! 🎊
+        <br><br>
+        You are special. Keep smiling!
+        <br>
+        Happy Birthday Once Again! ❤️
+    </div>
+
+    <footer>
+        Made with ❤️ Just For You
+    </footer>
+
+</div>
+
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+let pieces = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function createConfetti() {
+    pieces = [];
+
+    for (let i = 0; i < 150; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            size: Math.random() * 8 + 4,
+            speed: Math.random() * 3 + 2,
+            color: `hsl(${Math.random() * 360}, 100%, 65%)`,
+            rotation: Math.random() * 360
+        });
+    }
+}
+
+function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    pieces.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation * Math.PI / 180);
+
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+
+        ctx.restore();
+
+        p.y += p.speed;
+        p.rotation += 3;
+
+        if (p.y > canvas.height) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+        }
+    });
+
+    requestAnimationFrame(animateConfetti);
+}
+
+createConfetti();
+animateConfetti();
+
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+
+    for (let i = 0; i < 100; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: -20,
+            size: Math.random() * 10 + 4,
+            speed: Math.random() * 6 + 3,
+            color: `hsl(${Math.random() * 360}, 100%, 65%)`,
+            rotation: Math.random() * 360
+        });
+    }
+}
+</script>
+
+</body>
+</html>
